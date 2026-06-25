@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Belltown Barber – Premium barbershop in Seattle, WA. Classic cuts, beard trims, hot towel shaves, and more. Book your appointment today." />
+  <meta name="keywords" content="Belltown Barber, barbershop Seattle, haircut Seattle, beard trim Seattle WA, hot towel shave Belltown" />
+  <meta property="og:title" content="Belltown Barber | Seattle, WA" />
+  <meta property="og:description" content="Premium barbershop in Seattle's Belltown neighborhood. Expert cuts, shaves, and grooming services." />
+  <meta property="og:type" content="website" />
+  <title>Belltown Barber | Seattle, WA</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✂️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ========================================
+       CSS RESET & BASE
+    ======================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --color-dark:     #0f0f14;
+      --color-dark-2:   #1a1a2a;
+      --color-dark-3:   #22223a;
+      --color-gold:     #c9973a;
+      --color-gold-lt:  #e0b96a;
+      --color-cream:    #f5ede0;
+      --color-cream-2:  #ede0cc;
+      --color-white:    #ffffff;
+      --color-gray:     #9a9aaa;
+      --color-gray-lt:  #d0d0da;
+
+      --font-serif:  'Playfair Display', Georgia, serif;
+      --font-sans:   'Inter', system-ui, sans-serif;
+
+      --transition:  0.3s ease;
+      --radius:      6px;
+      --radius-lg:   12px;
+      --shadow:      0 4px 24px rgba(0,0,0,0.35);
+      --shadow-sm:   0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-dark);
+      color: var(--color-cream);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* ========================================
+       TYPOGRAPHY UTILITIES
+    ======================================== */
+    .section-label {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--color-cream);
+    }
+
+    .section-subheading {
+      font-size: 1.05rem;
+      color: var(--color-gray);
+      max-width: 560px;
+      margin-top: 1rem;
+      line-height: 1.7;
+    }
+
+    /* ========================================
+       BUTTONS
+    ======================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all var(--transition);
+      border: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--color-gold);
+      color: var(--color-dark);
+      border-color: var(--color-gold);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-gold-lt);
+      border-color: var(--color-gold-lt);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(201, 151, 58, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--color-cream);
+      border-color: rgba(245,237,224,0.4);
+    }
+
+    .btn-outline:hover {
+      background: rgba(245,237,224,0.1);
+      border-color: var(--color-cream);
+      transform: translateY(-2px);
+    }
+
+    .btn-gold-outline {
+      background: transparent;
+      color: var(--color-gold);
+      border-color: var(--color-gold);
+    }
+
+    .btn-gold-outline:hover {
+      background: var(--color-gold);
+      color: var(--color-dark);
+      transform: translateY(-2px);
+    }
+
+    /* ========================================
+       NAVIGATION
+    ======================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.25rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all var(--transition);
+    }
+
+    .navbar.scrolled {
+      background: rgba(15, 15, 20, 0.95);
+      backdrop-filter: blur(12px);
+      padding: 0.9rem 2rem;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .navbar-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--color-gold);
+    }
+
+    .navbar-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-cream);
+      letter-spacing: 0.02em;
+    }
+
+    .navbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .navbar-nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-gray-lt);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .navbar-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--color-gold);
+      transition: width var(--transition);
+    }
+
+    .navbar-nav a:hover {
+      color: var(--color-gold);
+    }
+
+    .navbar-nav a:hover::after {
+      width: 100%;
+    }
+
+    .navbar-cta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--color-cream);
+      border-radius: 2px;
+      transition: all var(--transition);
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 10, 16, 0.98);
+      backdrop-filter: blur(16px);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .mobile-menu a {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      color: var(--color-cream);
+      font-weight: 600;
+      transition: color var(--transition);
+    }
+
+    .mobile-menu a:hover {
+      color: var(--color-gold);
+    }
+
+    /* ========================================
+       HERO
+    ======================================== */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1920&q=80');
+      background-size: cover;
+      background-position: center 30%;
+      background-repeat: no-repeat;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(10, 10, 16, 0.92) 0%,
+        rgba(10, 10, 16, 0.7) 50%,
+        rgba(10, 10, 16, 0.3) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8rem 2rem 4rem;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(201, 151, 58, 0.15);
+      border: 1px solid rgba(201, 151, 58, 0.4);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-gold-lt);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--color-gold);
+      border-radius: 50%;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--color-white);
+      margin-bottom: 1.5rem;
+      max-width: 700px;
+    }
+
+    .hero-title span {
+      color: var(--color-gold);
+      display: block;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(245, 237, 224, 0.8);
+      max-width: 500px;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 2;
+    }
+
+    .hero-scroll span {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245, 237, 224, 0.5);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, rgba(201,151,58,0.8), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ========================================
+       SECTION WRAPPER
+    ======================================== */
+    .section {
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-full {
+      padding: 6rem 2rem;
+    }
+
+    .section-header {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header.centered {
+      text-align: center;
+    }
+
+    .section-header.centered .section-subheading {
+      margin: 1rem auto 0;
+    }
+
+    /* Gold divider */
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-gold), var(--color-gold-lt));
+      border-radius: 2px;
+      margin-top: 1.25rem;
+    }
+
+    .divider.centered {
+      margin: 1.25rem auto 0;
+    }
+
+    /* ========================================
+       STRIP / ANNOUNCEMENT BAR
+    ======================================== */
+    .strip {
+      background: var(--color-gold);
+      color: var(--color-dark);
+      text-align: center;
+      padding: 0.6rem 2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      position: relative;
+      z-index: 10;
+    }
+
+    .strip a {
+      color: var(--color-dark);
+      text-decoration: underline;
+      margin-left: 0.5rem;
+    }
+
+    /* ========================================
+       SERVICES
+    ======================================== */
+    #services {
+      background: var(--color-dark-2);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .service-card {
+      background: var(--color-dark-3);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: rgba(201,151,58,0.35);
+    }
+
+    .service-img-wrap {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .service-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.5s ease;
+    }
+
+    .service-card:hover .service-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .service-body {
+      padding: 1.5rem;
+    }
+
+    .service-name {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--color-cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      color: var(--color-gray);
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+
+    .service-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .service-price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--color-gold);
+      font-family: var(--font-serif);
+    }
+
+    .service-duration {
+      font-size: 0.8rem;
+      color: var(--color-gray);
+      letter-spacing: 0.05em;
+    }
+
+    /* ========================================
+       ABOUT
+    ======================================== */
+    #about {
+      background: var(--color-dark);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-img-stack {
+      position: relative;
+    }
+
+    .about-img-main {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .about-img-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      background: var(--color-gold);
+      color: var(--color-dark);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .about-img-badge .num {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1;
+      display: block;
+    }
+
+    .about-img-badge .lbl {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 0.25rem;
+    }
+
+    .about-text .section-subheading {
+      max-width: none;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .about-feature-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      background: rgba(201,151,58,0.12);
+      border: 1px solid rgba(201,151,58,0.3);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .about-feature-text strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--color-cream);
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .about-feature-text span {
+      font-size: 0.8rem;
+      color: var(--color-gray);
+    }
+
+    .about-actions {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* ========================================
+       EXPERIENCE / STATS
+    ======================================== */
+    .stats-band {
+      background: var(--color-dark-3);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 3.5rem 2rem;
+    }
+
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--color-gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--color-gray);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+    }
+
+    /* ========================================
+       TESTIMONIALS
+    ======================================== */
+    #testimonials {
+      background: var(--color-dark-2);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      background: var(--color-dark-3);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      position: relative;
+      transition: border-color var(--transition);
+    }
+
+    .testimonial-card:hover {
+      border-color: rgba(201,151,58,0.3);
+    }
+
+    .testimonial-quote {
+      font-size: 3rem;
+      color: var(--color-gold);
+      line-height: 0.8;
+      font-family: Georgia, serif;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-text {
+      font-size: 0.95rem;
+      color: var(--color-gray-lt);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .testimonial-stars {
+      color: var(--color-gold);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .testimonial-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--color-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-gold);
+      font-family: var(--font-serif);
+      border: 2px solid rgba(201,151,58,0.3);
+      flex-shrink: 0;
+    }
+
+    .testimonial-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--color-cream);
+    }
+
+    .testimonial-meta {
+      font-size: 0.8rem;
+      color: var(--color-gray);
+    }
+
+    /* ========================================
+       HOURS / CONTACT SPLIT
+    ======================================== */
+    #contact {
+      background: var(--color-dark);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .hours-card, .contact-card {
+      background: var(--color-dark-3);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+    }
+
+    .hours-card h3, .contact-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--color-cream);
+      margin-bottom: 1.5rem;
+    }
+
+    .hours-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .hours-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .hours-day {
+      font-size: 0.9rem;
+      color: var(--color-gray-lt);
+      font-weight: 500;
+    }
+
+    .hours-time {
+      font-size: 0.9rem;
+      color: var(--color-gold);
+      font-weight: 600;
+    }
+
+    .hours-time.closed {
+      color: var(--color-gray);
+    }
+
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contact-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      background: rgba(201,151,58,0.12);
+      border: 1px solid rgba(201,151,58,0.25);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .contact-info-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-info-value {
+      font-size: 1rem;
+      color: var(--color-cream);
+      font-weight: 500;
+    }
+
+    .contact-info-value a {
+      color: var(--color-cream);
+      transition: color var(--transition);
+    }
+
+    .contact-info-value a:hover {
+      color: var(--color-gold);
+    }
+
+    .contact-cta-block {
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .contact-cta-block p {
+      font-size: 0.9rem;
+      color: var(--color-gray);
+      margin-bottom: 1rem;
+    }
+
+    .contact-cta-buttons {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* ========================================
+       MAP EMBED SECTION
+    ======================================== */
+    .map-section {
+      width: 100%;
+      height: 360px;
+      filter: grayscale(30%) contrast(1.05);
+      overflow: hidden;
+    }
+
+    .map-section iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ========================================
+       FOOTER
+    ======================================== */
+    footer {
+      background: var(--color-dark-2);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 4rem 2rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(201,151,58,0.5);
+    }
+
+    .footer-brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-cream);
+    }
+
+    .footer-tagline {
+      font-size: 0.875rem;
+      color: var(--color-gray);
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-col a {
+      font-size: 0.875rem;
+      color: var(--color-gray);
+      transition: color var(--transition);
+    }
+
+    .footer-col a:hover {
+      color: var(--color-cream);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--color-gray);
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-legal a {
+      font-size: 0.8rem;
+      color: var(--color-gray);
+      transition: color var(--transition);
+    }
+
+    .footer-legal a:hover {
+      color: var(--color-cream);
+    }
+
+    /* ========================================
+       BOOKING BANNER
+    ======================================== */
+    .booking-banner {
+      background: linear-gradient(135deg, var(--color-dark-3) 0%, #1e1a30 100%);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .booking-banner-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .booking-banner-text h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      color: var(--color-cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .booking-banner-text p {
+      font-size: 1rem;
+      color: var(--color-gray);
+    }
+
+    .booking-banner-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* ========================================
+       RESPONSIVE
+    ======================================== */
+    @media (max-width: 1024px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .about-img-stack {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+
+      .stats-inner {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar-nav, .navbar-cta .btn {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-img-badge {
+        right: 0.5rem;
+        bottom: 0.5rem;
+      }
+
+      .about-img-main {
+        height: 380px;
+      }
+
+      .about-features {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .booking-banner-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .booking-banner-actions {
+        justify-content: center;
+      }
+
+      .stats-inner {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-scroll {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .section {
+        padding: 4rem 1.25rem;
+      }
+
+      .section-full {
+        padding: 4rem 1.25rem;
+      }
+
+      .stats-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .stat-num {
+        font-size: 2.2rem;
+      }
+
+      .hours-card, .contact-card {
+        padding: 1.5rem;
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ========================================
+       FADE-IN ANIMATION
+    ======================================== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+    .fade-in-delay-4 { transition-delay: 0.4s; }
+    .fade-in-delay-5 { transition-delay: 0.5s; }
+    .fade-in-delay-6 { transition-delay: 0.6s; }
+
+    /* ========================================
+       BARBER POLE ACCENT
+    ======================================== */
+    .barber-pole-divider {
+      width: 100%;
+      height: 4px;
+      background: repeating-linear-gradient(
+        90deg,
+        #c9973a 0px,
+        #c9973a 20px,
+        #ffffff 20px,
+        #ffffff 40px,
+        #1a1a2a 40px,
+        #1a1a2a 60px
+      );
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Strip -->
+  <div class="strip">
+    Now accepting walk-ins &amp; appointments — <a href="tel:2064414738">Call (206) 441-4738</a>
+  </div>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav class="navbar" id="navbar" aria-label="Main navigation">
+    <a href="#hero" class="navbar-brand" aria-label="Belltown Barber home">
+      <img
+        src="https://e0afe495ad3ec1f039f3-dc0951eecc0025ef4ea1372a167090c3.ssl.cf2.rackcdn.com/Original/d08f497d-4b99-410b-902c-63d888862116.jpg"
+        alt="Belltown Barber logo"
+        class="navbar-logo"
+        width="44"
+        height="44"
+      />
+      <span class="navbar-name">Belltown Barber</span>
+    </a>
+
+    <ul class="navbar-nav" role="list">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="navbar-cta">
+      <a href="tel:2064414738" class="btn btn-primary" aria-label="Call Belltown Barber">
+        ✆ Call Now
+      </a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+    <a href="#services" class="mobile-link">Services</a>
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#testimonials" class="mobile-link">Reviews</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+    <a href="tel:2064414738" class="btn btn-primary" style="margin-top:1rem; font-size:1rem;">✆ (206) 441-4738</a>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero" aria-label="Hero section">
+    <div class="hero-bg" role="img" aria-label="Barber expertly cutting a client's hair at Belltown Barber in Seattle"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Seattle's Premier Barbershop</div>
+      <h1 class="hero-title">
+        Belltown
+        <span>Barber.</span>
+      </h1>
+      <p class="hero-tagline">
+        Classic cuts, hot towel shaves, and expert grooming for the modern gentleman — right in the heart of Seattle's Belltown neighborhood.
+      </p>
+      <div class="hero-actions">
+        <a href="tel:2064414738" class="btn btn-primary">✆ Call to Book</a>
+        <a href="#services" class="btn btn-outline">View Services</a>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Barber pole accent -->
+  <div class="barber-pole-divider" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       STATS BAND
+  ============================================================ -->
+  <div class="stats-band">
+    <div class="stats-inner">
+      <div class="stat-item fade-in">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Years in Seattle</div>
+      </div>
+      <div class="stat-item fade-in fade-in-delay-1">
+        <div class="stat-num">5★</div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+      <div class="stat-item fade-in fade-in-delay-2">
+        <div class="stat-num">5k+</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat-item fade-in fade-in-delay-3">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Satisfaction Guarantee</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SERVICES
+  ============================================================ -->
+  <section id="services" aria-labelledby="services-heading">
+    <div class="section">
+      <div class="section-header centered fade-in">
+        <p class="section-label">What We Offer</p>
+        <h2 class="section-heading" id="services-heading">Our Barbershop Services</h2>
+        <div class="divider centered" aria-hidden="true"></div>
+        <p class="section-subheading">
+          From classic cuts to precision fades and traditional straight-razor shaves, every service is tailored to you.
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- Haircut -->
+        <article class="service-card fade-in fade-in-delay-1">
+          <div class="service-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&q=80"
+              alt="Barber giving a precision haircut at Belltown Barber, Seattle"
+              width="600"
+              height="220"
+              loading="lazy"
+            />
+          </div>
+          <div class="service-body">
+            <h3 class="service-name">Classic Haircut</h3>
+            <p class="service-desc">A timeless cut styled to suit your face shape and lifestyle. Includes shampoo, cut, and style with a hot towel finish.</p>
+            <div class="service-footer">
+              <span class="service-price">From $35</span>
+              <span class="service-duration">45 min</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Beard Trim -->
+        <article class="service-card fade-in fade-in-delay-2">
+          <div class="service-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=80"
+              alt="Expert beard trim and shaping service at Belltown Barber"
+              width="600"
+              height="220"
+              loading="lazy"
+            />
+          </div>
+          <div class="service-body">
+            <h3 class="service-name">Beard Trim &amp; Shape</h3>
+            <p class="service-desc">Clean lines, defined edges, and expert shaping to keep your beard looking sharp and polished every day.</p>
+            <div class="service-footer">
+              <span class="service-price">From $20</span>
+              <span class="service-duration">20 min</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Hot Towel Shave -->
+        <article class="service-card fade-in fade-in-delay-3">
+          <div class="service-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?w=600&q=80"
+              alt="Traditional hot towel straight razor shave at Belltown Barber Seattle"
+              width="600"
+              height="220"
+              loading="lazy"
+            />
+          </div>
+          <div class="service-body">
+            <h3 class="service-name">Hot Towel Shave</h3>
+            <p class="service-desc">The full traditional experience: pre-shave oil, hot towels, premium lather, and a straight razor for the closest shave possible.</p>
+            <div class="service-footer">
+              <span class="service-price">From $40</span>
+              <span class="service-duration">45 min</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Haircut + Beard Combo -->
+        <article class="service-card fade-in fade-in-delay-4">
+          <div class="service-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1560869713-7d0a29430803?w=600&q=80"
+              alt="Haircut and beard combo service at Belltown Barber in Seattle's Belltown neighborhood"
+              width="600"
+              height="220"
+              loading="lazy"
+            />
+          </div>
+          <div class="service-body">
+            <h3 class="service-name">Cut &amp; Beard Combo</h3>
+            <p class="service-desc">The best of both worlds — a full haircut paired with a precise beard trim and line-up. Leave looking completely refreshed.</p>
+            <div class="service-footer">
+              <span class="service-price">From $50</span>
+              <span class="service-duration">60 min</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Kids Cut -->
+        <article class="service-card fade-in fade-in-delay-5">
+          <div class="service-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80"
+              alt="Kids haircut at Belltown Barber — friendly and experienced barbers for children"
+              width="600"
+              height="220"
+              loading="lazy"
+            />
+          </div>
+          <div class="service-body">
+            <h3 class="service-name">Kids' Haircut</h3>
+            <p class="service-desc">A friendly and fun experience for children under 12. Our experienced barbers make every kid feel comfortable and confident.</p>
+            <div class="service-footer">
+              <span class="service-price">From $25</span>
+              <span class="service-duration">30 min</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Fade/Taper -->
+        <article class="service-card fade-in fade-in-delay-6">
+          <div class="service-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&q=80"
+              alt="Modern fade and taper haircut at Belltown Barber, Seattle WA"
+              width="600"
+              height="220"
+              loading="lazy"
+            />
+          </div>
+          <div class="service-body">
+            <h3 class="service-name">Fade &amp; Taper</h3>
+            <p class="service-desc">Skin fades, high tapers, or blended mid-fades — precision clipper work that creates a clean, contemporary look.</p>
+            <div class="service-footer">
+              <span class="service-price">From $40</span>
+              <span class="service-duration">45 min</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BOOKING BANNER
+  ============================================================ -->
+  <div class="booking-banner">
+    <div class="booking-banner-inner">
+      <div class="booking-banner-text">
+        <h2>Ready for a Fresh Cut?</h2>
+        <p>Walk-ins welcome. Call ahead to guarantee your spot.</p>
+      </div>
+      <div class="booking-banner-actions">
+        <a href="tel:2064414738" class="btn btn-primary">✆ Call (206) 441-4738</a>
+        <a href="mailto:caitlin@schedulicity.com" class="btn btn-gold-outline">✉ Email Us</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ABOUT
+  ============================================================ -->
+  <section id="about" aria-labelledby="about-heading">
+    <div class="section">
+      <div class="about-grid">
+
+        <div class="about-img-stack fade-in">
+          <img
+            src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=900&q=80"
+            alt="Interior of Belltown Barber — classic barbershop chairs and warm, welcoming atmosphere in Seattle"
+            class="about-img-main"
+            width="900"
+            height="520"
+            loading="lazy"
+          />
+          <div class="about-img-badge">
+            <span class="num">10+</span>
+            <span class="lbl">Years Serving<br>Seattle</span>
+          </div>
+        </div>
+
+        <div class="about-text fade-in fade-in-delay-2">
+          <p class="section-label">Our Story</p>
+          <h2 class="section-heading" id="about-heading">Seattle's Neighborhood Barbershop</h2>
+          <div class="divider" aria-hidden="true"></div>
+          <p class="section-subheading">
+            Nestled in the vibrant Belltown neighborhood of Seattle, Belltown Barber has been a cornerstone of the community for over a decade. We're not just a place to get a haircut — we're a place to relax, connect, and walk out looking and feeling your absolute best.
+          </p>
+          <p class="section-subheading" style="margin-top:1rem;">
+            Our team of skilled barbers combines old-school craft with modern techniques, ensuring every client receives a tailored experience. From executives to students, we welcome everyone with the same warmth and expertise.
+          </p>
+
+          <div class="about-features">
+            <div class="about-feature fade-in fade-in-delay-1">
+              <div class="about-feature-icon" aria-hidden="true">✂️</div>
+              <div class="about-feature-text">
+                <strong>Expert Barbers</strong>
+                <span>Trained &amp; certified professionals</span>
+              </div>
+            </div>
+            <div class="about-feature fade-in fade-in-delay-2">
+              <div class="about-feature-icon" aria-hidden="true">🏆</div>
+              <div class="about-feature-text">
+                <strong>Award-Winning</strong>
+                <span>Top-rated in Seattle</span>
+              </div>
+            </div>
+            <div class="about-feature fade-in fade-in-delay-3">
+              <div class="about-feature-icon" aria-hidden="true">🪒</div>
+              <div class="about-feature-text">
+                <strong>Premium Products</strong>
+                <span>Top-shelf grooming brands</span>
+              </div>
+            </div>
+            <div class="about-feature fade-in fade-in-delay-4">
+              <div class="about-feature-icon" aria-hidden="true">🤝</div>
+              <div class="about-feature-text">
+                <strong>Walk-Ins Welcome</strong>
+                <span>No appointment needed</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-actions">
+            <a href="tel:2064414738" class="btn btn-primary">✆ Book an Appointment</a>
+            <a href="#services" class="btn btn-gold-outline">See All Services</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIALS
+  ============================================================ -->
+  <section id="testimonials" aria-labelledby="testimonials-heading">
+    <div class="section">
+      <div class="section-header centered fade-in">
+        <p class="section-label">Client Reviews</p>
+        <h2 class="section-heading" id="testimonials-heading">What Our Clients Say</h2>
+        <div class="divider centered" aria-hidden="true"></div>
+        <p class="section-subheading">
+          Don't just take our word for it — hear from the Belltown community.
+        </p>
+      </div>
+
+      <div class="testimonials-grid">
+
+        <article class="testimonial-card fade-in fade-in-delay-1">
+          <div class="testimonial-quote" aria-hidden="true">"</div>
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="testimonial-text">Best barbershop in Seattle, hands down. I've been coming here for years and the quality never wavers. Always leave looking fresh.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" aria-hidden="true">MR</div>
+            <div>
+              <div class="testimonial-name">Marcus R.</div>
+              <div class="testimonial-meta">Seattle, WA · Google Review</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card fade-in fade-in-delay-2">
+          <div class="testimonial-quote" aria-hidden="true">"</div>
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="testimonial-text">The hot towel shave here is an absolute luxury. Took my dad for his birthday and he said it was the best shave of his life. Incredible service.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" aria-hidden="true">JT</div>
+            <div>
+              <div class="testimonial-name">James T.</div>
+              <div class="testimonial-meta">Belltown · Yelp Review</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card fade-in fade-in-delay-3">
+          <div class="testimonial-quote" aria-hidden="true">"</div>
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="testimonial-text">Super clean shop, super friendly staff. They always remember exactly how I like my fade. It's the only place I trust with my hair in Seattle.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" aria-hidden="true">DK</div>
+            <div>
+              <div class="testimonial-name">David K.</div>
+              <div class="testimonial-meta">Capitol Hill · Google Review</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT & HOURS
+  ============================================================ -->
+  <section id="contact" aria-labelledby="contact-heading">
+    <div class="section">
+      <div class="section-header fade-in">
+        <p class="section-label">Find Us</p>
+        <h2 class="section-heading" id="contact-heading">Visit Belltown Barber</h2>
+        <div class="divider" aria-hidden="true"></div>
+        <p class="section-subheading">Conveniently located in Seattle's Belltown neighborhood. Walk-ins are always welcome.</p>
+      </div>
+
+      <div class="contact-grid">
+
+        <!-- Hours -->
+        <div class="hours-card fade-in fade-in-delay-1">
+          <h3>Hours of Operation</h3>
+          <ul class="hours-list" aria-label="Business hours">
+            <li class="hours-row">
+              <span class="hours-day">Monday</span>
+              <span class="hours-time">10:00 AM – 7:00 PM</span>
+            </li>
+            <li class="hours-row">
+              <span class="hours-day">Tuesday</span>
+              <span class="hours-time">10:00 AM – 7:00 PM</span>
+            </li>
+            <li class="hours-row">
+              <span class="hours-day">Wednesday</span>
+              <span class="hours-time">10:00 AM – 7:00 PM</span>
+            </li>
+            <li class="hours-row">
+              <span class="hours-day">Thursday</span>
+              <span class="hours-time">10:00 AM – 7:00 PM</span>
+            </li>
+            <li class="hours-row">
+              <span class="hours-day">Friday</span>
+              <span class="hours-time">10:00 AM – 7:00 PM</span>
+            </li>
+            <li class="hours-row">
+              <span class="hours-day">Saturday</span>
+              <span class="hours-time">9:00 AM – 6:00 PM</span>
+            </li>
+            <li class="hours-row">
+              <span class="hours-day">Sunday</span>
+              <span class="hours-time closed">Closed</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-card fade-in fade-in-delay-2">
+          <h3>Contact Information</h3>
+          <ul class="contact-info-list" aria-label="Contact details">
+            <li class="contact-info-item">
+              <div class="contact-icon" aria-hidden="true">📍</div>
+              <div>
+                <div class="contact-info-label">Address</div>
+                <address class="contact-info-value" style="font-style:normal;">
+                  Belltown Barber<br>
+                  Seattle, WA
+                </address>
+              </div>
+            </li>
+            <li class="contact-info-item">
+              <div class="contact-icon" aria-hidden="true">📞</div>
+              <div>
+                <div class="contact-info-label">Phone</div>
+                <div class="contact-info-value">
+                  <a href="tel:2064414738" aria-label="Call Belltown Barber at (206) 441-4738">(206) 441-4738</a>
+                </div>
+              </div>
+            </li>
+            <li class="contact-info-item">
+              <div class="contact-icon" aria-hidden="true">✉️</div>
+              <div>
+                <div class="contact-info-label">Email</div>
+                <div class="contact-info-value">
+                  <a href="mailto:caitlin@schedulicity.com">caitlin@schedulicity.com</a>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <div class="contact-cta-block">
+            <p>Ready to book your next appointment? Give us a call or send us an email — we'd love to see you.</p>
+            <div class="contact-cta-buttons">
+              <a href="tel:2064414738" class="btn btn-primary">✆ Call Now</a>
+              <a href="mailto:caitlin@schedulicity.com" class="btn btn-gold-outline">✉ Get a Quote</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <div class="map-section" aria-label="Map showing Belltown Barber location in Seattle, WA">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2688.9!2d-122.3492!3d47.6149!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDfCsDM2JzUzLjYiTiAxMjLCsDIwJzU3LjEiVw!5e0!3m2!1sen!2sus!4v1622222222222!5m2!1sen!2sus"
+      title="Belltown Barber location on Google Maps — Seattle, WA"
+      allowfullscreen
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
+  </div>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+
+        <div>
+          <div class="footer-brand">
+            <img
+              src="https://e0afe495ad3ec1f039f3-dc0951eecc0025ef4ea1372a167090c3.ssl.cf2.rackcdn.com/Original/d08f497d-4b99-410b-902c-63d888862116.jpg"
+              alt="Belltown Barber logo"
+              class="footer-logo"
+              width="40"
+              height="40"
+              loading="lazy"
+            />
+            <span class="footer-brand-name">Belltown Barber</span>
+          </div>
+          <p class="footer-tagline">Seattle's neighborhood barbershop, delivering expert cuts and timeless grooming in the heart of Belltown since day one.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Classic Haircut</a></li>
+            <li><a href="#services">Beard Trim &amp; Shape</a></li>
+            <li><a href="#services">Hot Towel Shave</a></li>
+            <li><a href="#services">Cut &amp; Beard Combo</a></li>
+            <li><a href="#services">Kids' Haircut</a></li>
+            <li><a href="#services">Fade &amp; Taper</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:2064414738">(206) 441-4738</a></li>
+            <li><a href="mailto:caitlin@schedulicity.com">caitlin@schedulicity.com</a></li>
+            <li><a href="#contact">Seattle, WA</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; <span id="footer-year">2024</span> Belltown Barber. All rights reserved. Seattle, WA.</p>
+        <div class="footer-legal">
+          <a href="#hero">Privacy Policy</a>
+          <a href="#hero">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    // ─── Dynamic Year ───────────────────────────────────────────
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // ─── Navbar scroll effect ───────────────────────────────────
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // ─── Mobile menu toggle ─────────────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const body = document.body;
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+      body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    // Close mobile menu when a link is clicked
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        body.style.overflow = '';
+      });
+    });
+
+    // ─── Intersection Observer for fade-in animations ───────────
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    fadeEls.forEach(el => observer.observe(el));
+
+    // ─── Smooth anchor scrolling offset (account for fixed nav) ─
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      });
+    });
+  </script>
+
+</body>
+</html>
